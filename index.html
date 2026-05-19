@@ -1,0 +1,359 @@
+﻿<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caderno de Reflexao</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="locked">
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <section id="authOverlay" class="auth-overlay" role="dialog" aria-modal="true">
+    <article class="auth-card">
+      <p class="auth-kicker" id="authKicker">Caderno de Reflexao</p>
+      <h1 class="auth-title" id="authTitle">Conta</h1>
+      <p class="auth-subtitle" id="authSubtitle">Escolha uma opcao para continuar.</p>
+
+      <nav class="auth-menu" aria-label="Submenus de autenticacao">
+        <button type="button" class="auth-menu-btn is-active" data-auth-menu="login" id="menuLogin">Login</button>
+        <button type="button" class="auth-menu-btn" data-auth-menu="register" id="menuRegister">Criar conta</button>
+        <button type="button" class="auth-menu-btn" data-auth-menu="recover" id="menuRecover">Recuperar conta</button>
+      </nav>
+
+      <section id="panelLogin" class="auth-panel">
+        <form id="loginForm" class="auth-form" novalidate>
+          <label class="field">
+            <span id="loginNameLabel">Nome</span>
+            <input id="loginName" type="text" autocomplete="username" placeholder="O seu nome" required>
+          </label>
+
+          <label class="field">
+            <span id="loginPasswordLabel">Password</span>
+            <div class="password-group">
+              <input id="loginPassword" type="password" autocomplete="current-password" placeholder="A sua password" required>
+              <button type="button" class="toggle-pass" data-toggle-pass="loginPassword" aria-label="Mostrar password">Ver</button>
+            </div>
+          </label>
+
+          <button type="submit" class="primary-button" id="loginSubmit">Entrar</button>
+        </form>
+      </section>
+
+      <section id="panelRegister" class="auth-panel" hidden>
+        <form id="registerForm" class="auth-form" novalidate>
+          <label class="field">
+            <span id="registerNameLabel">Nome</span>
+            <input id="registerName" type="text" autocomplete="name" placeholder="Nome da conta" required>
+          </label>
+
+          <label class="field">
+            <span id="registerEmailLabel">Email de recuperacao</span>
+            <input id="registerEmail" type="email" autocomplete="email" placeholder="nome@email.com" required>
+          </label>
+
+          <label class="field">
+            <span id="registerLanguageLabel">Lingua da conta</span>
+            <select id="registerLanguage">
+              <option value="pt">Portugues</option>
+              <option value="en">English</option>
+              <option value="es">Espanol</option>
+              <option value="fr">Francais</option>
+              <option value="de">Deutsch</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span id="registerPasswordLabel">Password</span>
+            <div class="password-group">
+              <input id="registerPassword" type="password" autocomplete="new-password" placeholder="Minimo 6 caracteres" required>
+              <button type="button" class="toggle-pass" data-toggle-pass="registerPassword" aria-label="Mostrar password">Ver</button>
+            </div>
+          </label>
+
+          <label class="field">
+            <span id="registerConfirmLabel">Confirmar password</span>
+            <div class="password-group">
+              <input id="registerConfirm" type="password" autocomplete="new-password" placeholder="Repita a password" required>
+              <button type="button" class="toggle-pass" data-toggle-pass="registerConfirm" aria-label="Mostrar password">Ver</button>
+            </div>
+          </label>
+
+          <button type="submit" class="primary-button" id="registerSubmit">Criar conta</button>
+        </form>
+      </section>
+
+      <section id="panelRecover" class="auth-panel" hidden>
+        <form id="recoverForm" class="auth-form" novalidate>
+          <label class="field">
+            <span id="recoverNameLabel">Nome</span>
+            <input id="recoverName" type="text" placeholder="Nome da conta" required>
+          </label>
+
+          <label class="field">
+            <span id="recoverEmailLabel">Email</span>
+            <input id="recoverEmail" type="email" placeholder="Email de recuperacao" required>
+          </label>
+
+          <button type="submit" class="primary-button" id="recoverSubmit">Enviar codigo provisorio</button>
+        </form>
+
+        <form id="recoverResetForm" class="auth-form" hidden novalidate>
+          <p class="auth-note" id="recoverResetInfo">Introduza o codigo provisorio recebido e defina nova password.</p>
+
+          <label class="field">
+            <span id="recoverCodeLabel">Codigo provisorio</span>
+            <input id="recoverCode" type="text" inputmode="numeric" maxlength="6" placeholder="000000" required>
+          </label>
+
+          <label class="field">
+            <span id="recoverNewPasswordLabel">Nova password</span>
+            <div class="password-group">
+              <input id="recoverNewPassword" type="password" autocomplete="new-password" placeholder="Nova password" required>
+              <button type="button" class="toggle-pass" data-toggle-pass="recoverNewPassword" aria-label="Mostrar password">Ver</button>
+            </div>
+          </label>
+
+          <label class="field">
+            <span id="recoverConfirmPasswordLabel">Confirmar nova password</span>
+            <div class="password-group">
+              <input id="recoverConfirmPassword" type="password" autocomplete="new-password" placeholder="Confirmar nova password" required>
+              <button type="button" class="toggle-pass" data-toggle-pass="recoverConfirmPassword" aria-label="Mostrar password">Ver</button>
+            </div>
+          </label>
+
+          <button type="submit" class="primary-button" id="recoverResetSubmit">Atualizar password</button>
+          <button type="button" class="ghost-button" id="recoverResetBack">Voltar</button>
+        </form>
+      </section>
+
+      <p id="authStatus" class="auth-status" aria-live="polite"></p>
+    </article>
+  </section>
+
+  <main id="app" class="app" aria-hidden="true">
+    <header class="hero">
+      <div>
+        <p class="hero-kicker" id="appKicker">Espaco pessoal</p>
+        <h2 id="appTitle">Caderno de Reflexao</h2>
+        <p id="appSubtitle">Um espaco para recuperar, crescer e cuidar de si.</p>
+      </div>
+      <div class="hero-stat">
+        <strong id="entryCount">0</strong>
+        <span id="entryCountLabel">semanas guardadas</span>
+      </div>
+    </header>
+
+    <section id="modeSelector" class="card mode-selector" hidden>
+      <h3 id="modeSelectorTitle">Como queres refletir hoje?</h3>
+      <p class="muted" id="modeSelectorSubtitle">Escolhe o ritmo que fizer mais sentido para ti neste momento.</p>
+      <div class="mode-grid">
+        <button id="modeDailyBtn" type="button" class="mode-card">
+          <strong id="modeDailyTitle">Reflexao diaria</strong>
+          <span id="modeDailyDesc">Rapida, simples e humana para o dia de hoje.</span>
+        </button>
+        <button id="modeWeeklyBtn" type="button" class="mode-card">
+          <strong id="modeWeeklyTitle">Reflexao semanal</strong>
+          <span id="modeWeeklyDesc">Mais profunda para organizar a tua semana com calma.</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="moduleWeekly" class="module-shell" hidden>
+      <section class="card toolbar">
+        <label class="field compact" for="weekSelect">
+          <span id="weekSelectLabel">Semana guardada</span>
+          <select id="weekSelect"></select>
+        </label>
+        <button id="newWeekBtn" type="button" class="primary-button">Nova semana</button>
+        <button id="exportBtn" type="button" class="ghost-button">Exportar JSON</button>
+        <button id="weeklyModeBtn" type="button" class="ghost-button">Escolher modo</button>
+        <button id="logoutBtn" type="button" class="ghost-button">Terminar sessao</button>
+      </section>
+
+      <section class="card tips-card">
+        <div class="tips-header">
+          <h3 id="tipsTitle">Dicas e frases motivadoras</h3>
+          <div class="tips-controls">
+            <label class="field compact">
+              <span id="tipSourceLabel">Fonte</span>
+              <select id="tipSource">
+                <option value="all">NA + AA</option>
+                <option value="na">NA</option>
+                <option value="aa">AA</option>
+              </select>
+            </label>
+            <button id="newTipBtn" type="button" class="ghost-button">Nova frase</button>
+          </div>
+        </div>
+        <blockquote id="tipQuote"></blockquote>
+        <p id="tipMeta" class="muted"></p>
+      </section>
+
+      <section class="card history-card">
+        <div class="history-header">
+          <h3 id="historyTitle">Historico</h3>
+          <span id="historyStats" class="history-stats">0 registos</span>
+        </div>
+
+        <div class="history-filters">
+          <label class="field compact">
+            <span id="filterModeLabel">Filtrar por</span>
+            <select id="historyFilterMode">
+              <option value="all">Todos</option>
+              <option value="date">Data</option>
+              <option value="month">Mes</option>
+              <option value="year">Ano</option>
+            </select>
+          </label>
+
+          <label class="field compact" id="historyDateWrap" hidden>
+            <span id="filterDateLabel">Data</span>
+            <input id="historyDate" type="date">
+          </label>
+
+          <label class="field compact" id="historyMonthWrap" hidden>
+            <span id="filterMonthLabel">Mes</span>
+            <input id="historyMonth" type="month">
+          </label>
+
+          <label class="field compact" id="historyYearWrap" hidden>
+            <span id="filterYearLabel">Ano</span>
+            <select id="historyYear"></select>
+          </label>
+        </div>
+
+        <div id="historyList" class="history-list"></div>
+      </section>
+
+      <form id="reflectionForm" class="card form-card">
+        <h3 id="weekInfoTitle">Informacao da semana</h3>
+        <div class="grid-two">
+          <label class="field">
+            <span id="weekNumberLabel">Semana n.</span>
+            <input id="weekNumber" name="weekNumber" type="text" placeholder="Ex.: 12">
+          </label>
+
+          <label class="field">
+            <span id="dateFromLabel">De</span>
+            <input id="dateFrom" name="dateFrom" type="date">
+          </label>
+        </div>
+
+        <label class="field">
+          <span id="dateToLabel">Ate</span>
+          <input id="dateTo" name="dateTo" type="date">
+        </label>
+
+        <h3 id="notesTitle">Anotacoes da semana</h3>
+        <label class="field">
+          <span id="notesLabel">Notas livres</span>
+          <textarea id="notes" name="notes" rows="6" placeholder="Escreva aqui ao longo da semana..."></textarea>
+        </label>
+
+        <h3 id="reviewTitle">Revisao semanal profunda</h3>
+        <label class="field"><span id="q1Label"></span><textarea name="q1" rows="3"></textarea></label>
+        <label class="field"><span id="q2Label"></span><textarea name="q2" rows="4"></textarea></label>
+        <label class="field"><span id="q3Label"></span><textarea name="q3" rows="4"></textarea></label>
+        <label class="field"><span id="q4Label"></span><textarea name="q4" rows="4"></textarea></label>
+        <label class="field"><span id="q5Label"></span><textarea name="q5" rows="4"></textarea></label>
+        <label class="field"><span id="q6Label"></span><textarea name="q6" rows="4"></textarea></label>
+        <label class="field"><span id="q7Label"></span><textarea name="q7" rows="4"></textarea></label>
+        <label class="field"><span id="q8Label"></span><textarea name="q8" rows="4"></textarea></label>
+        <label class="field"><span id="q9Label"></span><textarea name="q9" rows="3"></textarea></label>
+        <label class="field"><span id="q10Label"></span><textarea name="q10" rows="4"></textarea></label>
+        <label class="field"><span id="q11Label"></span><textarea name="q11" rows="4"></textarea></label>
+
+        <div class="form-actions">
+          <button type="submit" id="saveBtn" class="primary-button">Guardar agora</button>
+          <span id="status" class="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+
+    <section id="moduleDaily" class="module-shell" hidden>
+      <section class="card daily-toolbar">
+        <label class="field compact" for="dailyEntrySelect">
+          <span id="dailyEntrySelectLabel">Reflexao diaria guardada</span>
+          <select id="dailyEntrySelect"></select>
+        </label>
+        <button id="newDailyBtn" type="button" class="primary-button">Novo dia</button>
+        <button id="dailyModeBtn" type="button" class="ghost-button">Escolher modo</button>
+        <button id="dailyLogoutBtn" type="button" class="ghost-button">Terminar sessao</button>
+      </section>
+
+      <section class="card history-card">
+        <div class="history-header">
+          <h3 id="dailyHistoryTitle">Historico diario</h3>
+          <span id="dailyHistoryStats" class="history-stats">0 registos</span>
+        </div>
+
+        <div class="history-filters">
+          <label class="field compact">
+            <span id="dailyFilterModeLabel">Filtrar por</span>
+            <select id="dailyHistoryFilterMode">
+              <option value="all">Todos</option>
+              <option value="date">Data</option>
+              <option value="month">Mes</option>
+              <option value="year">Ano</option>
+            </select>
+          </label>
+
+          <label class="field compact" id="dailyHistoryDateWrap" hidden>
+            <span id="dailyFilterDateLabel">Data</span>
+            <input id="dailyHistoryDate" type="date">
+          </label>
+
+          <label class="field compact" id="dailyHistoryMonthWrap" hidden>
+            <span id="dailyFilterMonthLabel">Mes</span>
+            <input id="dailyHistoryMonth" type="month">
+          </label>
+
+          <label class="field compact" id="dailyHistoryYearWrap" hidden>
+            <span id="dailyFilterYearLabel">Ano</span>
+            <select id="dailyHistoryYear"></select>
+          </label>
+        </div>
+
+        <div id="dailyHistoryList" class="history-list"></div>
+      </section>
+
+      <form id="dailyForm" class="card daily-form-card">
+        <h3 id="dailyTitle">Reflexao diaria</h3>
+        <p class="muted" id="dailySubtitle">Um momento curto, com presenca e honestidade.</p>
+
+        <label class="field">
+          <span id="dailyDateLabel">Data</span>
+          <input id="dailyDate" name="dailyDate" type="date">
+        </label>
+
+        <label class="field">
+          <span id="dailyQ1Label">Qual foi o acontecimento mais importante no teu dia?</span>
+          <small class="muted" id="dailyQ1Hint">Sentimento / acontecimento</small>
+          <textarea id="dailyEvent" name="dailyEvent" rows="4" placeholder="Escreve livremente..."></textarea>
+        </label>
+
+        <label class="field">
+          <span id="dailyQ2Label">Porque e que foi importante?</span>
+          <textarea id="dailyWhy" name="dailyWhy" rows="4" placeholder="O que tocou em ti hoje?"></textarea>
+        </label>
+
+        <label class="field">
+          <span id="dailyQ3Label">Duas coisas pelas quais me sinto grato.</span>
+          <textarea id="dailyGratitude" name="dailyGratitude" rows="4" placeholder="Podes escrever em frases curtas."></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" id="dailySaveBtn" class="primary-button">Guardar reflexao diaria</button>
+          <span id="dailyStatus" class="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
