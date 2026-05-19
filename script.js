@@ -3,6 +3,7 @@ const ACCOUNTS_KEY = "cadernoReflexao.accounts.v4";
 const ENTRIES_KEY = "cadernoReflexao.entriesByUser.v4";
 const DAILY_ENTRIES_KEY = "cadernoReflexao.dailyEntriesByUser.v1";
 const PENDING_KEY = "cadernoReflexao.pendingCodes.v4";
+const UI_LANG_KEY = "cadernoReflexao.uiLang.v1";
 const AUTH_SALT = "caderno-reflexao-auth-v4";
 const CODE_TTL_MINUTES = 30;
 
@@ -492,6 +493,349 @@ const i18n = {
   }
 };
 
+const authI18n = {
+  pt: {
+    langLabel: "Idioma",
+    authKicker: "Caderno de Reflexao",
+    authTitle: "Conta",
+    authSubtitle: "Escolha uma opcao para continuar.",
+    menuLogin: "Login",
+    menuRegister: "Criar conta",
+    menuRecover: "Recuperar conta",
+    loginNameLabel: "Nome",
+    loginNamePlaceholder: "O seu nome",
+    loginPasswordLabel: "Password",
+    loginPasswordPlaceholder: "A sua password",
+    loginSubmit: "Entrar",
+    registerNameLabel: "Nome",
+    registerNamePlaceholder: "Nome da conta",
+    registerEmailLabel: "Email de recuperacao",
+    registerEmailPlaceholder: "nome@email.com",
+    registerPasswordLabel: "Password",
+    registerPasswordPlaceholder: "Minimo 6 caracteres",
+    registerConfirmLabel: "Confirmar password",
+    registerConfirmPlaceholder: "Repita a password",
+    registerSubmit: "Criar conta",
+    recoverNameLabel: "Nome",
+    recoverNamePlaceholder: "Nome da conta",
+    recoverEmailLabel: "Email",
+    recoverEmailPlaceholder: "Email de recuperacao",
+    recoverSubmit: "Enviar codigo provisorio",
+    recoverResetInfoDefault: "Introduza o codigo provisorio recebido e defina nova password.",
+    recoverResetInfoTemplate: "Codigo provisorio enviado para {email}. Introduza o codigo e a nova password. Codigo temporario visivel: {code}",
+    recoverCodeLabel: "Codigo provisorio",
+    recoverCodePlaceholder: "000000",
+    recoverNewPasswordLabel: "Nova password",
+    recoverNewPasswordPlaceholder: "Nova password",
+    recoverConfirmPasswordLabel: "Confirmar nova password",
+    recoverConfirmPasswordPlaceholder: "Confirmar nova password",
+    recoverResetSubmit: "Atualizar password",
+    recoverResetBack: "Voltar",
+    toggleShow: "Ver",
+    toggleHide: "Ocultar",
+    toggleShowAria: "Mostrar password",
+    toggleHideAria: "Ocultar password",
+    msgEnterName: "Introduza o nome.",
+    msgEnterRecoveryEmail: "Introduza um email de recuperacao valido.",
+    msgPasswordMin: "A password deve ter pelo menos 6 caracteres.",
+    msgPasswordsMismatch: "As passwords nao coincidem.",
+    msgAccountExists: "Ja existe uma conta com esse nome.",
+    msgAccountCreated: "Conta criada com sucesso. Pode fazer login.",
+    msgFillNamePassword: "Preencha nome e password.",
+    msgAccountNotFound: "Conta nao encontrada.",
+    msgIncorrectPassword: "Password incorreta.",
+    msgEnterAccountName: "Introduza o nome da conta.",
+    msgEnterValidEmail: "Introduza um email valido.",
+    msgNameEmailMismatch: "Nome e email nao correspondem a uma conta valida.",
+    msgRecoveryCodeSent: "Codigo provisorio enviado. Pode continuar com o codigo mostrado no formulario.",
+    msgEnter6Digits: "Introduza o codigo provisorio de 6 digitos.",
+    msgNewPasswordMin: "A nova password deve ter pelo menos 6 caracteres.",
+    msgNewPasswordMismatch: "A confirmacao da nova password nao coincide.",
+    msgRequestExpired: "Pedido expirado. Inicie a recuperacao novamente.",
+    msgInvalidRecoveryCode: "Codigo provisorio invalido.",
+    msgPasswordUpdated: "Password atualizada. Agora faca login normalmente.",
+    msgNoEmailClient: "Sem cliente de email disponivel. Codigo temporario: {code}",
+    msgDetectedRecoveryLink: "Link de recuperacao detetado. Introduza o codigo provisorio.",
+    mailRecoverSubject: "Codigo provisorio - Recuperacao de conta",
+    mailAccountLabel: "Conta",
+    mailRecoveryCodeLabel: "Codigo provisorio",
+    mailValidForLabel: "Valido por {minutes} minutos.",
+    mailLinkLabel: "Link"
+  },
+  en: {
+    langLabel: "Language",
+    authKicker: "Reflection Notebook",
+    authTitle: "Account",
+    authSubtitle: "Choose an option to continue.",
+    menuLogin: "Login",
+    menuRegister: "Create account",
+    menuRecover: "Recover account",
+    loginNameLabel: "Name",
+    loginNamePlaceholder: "Your name",
+    loginPasswordLabel: "Password",
+    loginPasswordPlaceholder: "Your password",
+    loginSubmit: "Sign in",
+    registerNameLabel: "Name",
+    registerNamePlaceholder: "Account name",
+    registerEmailLabel: "Recovery email",
+    registerEmailPlaceholder: "name@email.com",
+    registerPasswordLabel: "Password",
+    registerPasswordPlaceholder: "At least 6 characters",
+    registerConfirmLabel: "Confirm password",
+    registerConfirmPlaceholder: "Repeat your password",
+    registerSubmit: "Create account",
+    recoverNameLabel: "Name",
+    recoverNamePlaceholder: "Account name",
+    recoverEmailLabel: "Email",
+    recoverEmailPlaceholder: "Recovery email",
+    recoverSubmit: "Send temporary code",
+    recoverResetInfoDefault: "Enter the temporary code you received and set a new password.",
+    recoverResetInfoTemplate: "Temporary code sent to {email}. Enter the code and your new password. Temporary code shown: {code}",
+    recoverCodeLabel: "Temporary code",
+    recoverCodePlaceholder: "000000",
+    recoverNewPasswordLabel: "New password",
+    recoverNewPasswordPlaceholder: "New password",
+    recoverConfirmPasswordLabel: "Confirm new password",
+    recoverConfirmPasswordPlaceholder: "Confirm new password",
+    recoverResetSubmit: "Update password",
+    recoverResetBack: "Back",
+    toggleShow: "Show",
+    toggleHide: "Hide",
+    toggleShowAria: "Show password",
+    toggleHideAria: "Hide password",
+    msgEnterName: "Please enter your name.",
+    msgEnterRecoveryEmail: "Please enter a valid recovery email.",
+    msgPasswordMin: "Password must have at least 6 characters.",
+    msgPasswordsMismatch: "Passwords do not match.",
+    msgAccountExists: "An account with this name already exists.",
+    msgAccountCreated: "Account created successfully. You can now sign in.",
+    msgFillNamePassword: "Fill in name and password.",
+    msgAccountNotFound: "Account not found.",
+    msgIncorrectPassword: "Incorrect password.",
+    msgEnterAccountName: "Enter the account name.",
+    msgEnterValidEmail: "Enter a valid email.",
+    msgNameEmailMismatch: "Name and email do not match a valid account.",
+    msgRecoveryCodeSent: "Temporary code sent. You can continue using the code shown in the form.",
+    msgEnter6Digits: "Enter the 6-digit temporary code.",
+    msgNewPasswordMin: "The new password must have at least 6 characters.",
+    msgNewPasswordMismatch: "New password confirmation does not match.",
+    msgRequestExpired: "Request expired. Start recovery again.",
+    msgInvalidRecoveryCode: "Invalid temporary code.",
+    msgPasswordUpdated: "Password updated. Please sign in normally.",
+    msgNoEmailClient: "No email client available. Temporary code: {code}",
+    msgDetectedRecoveryLink: "Recovery link detected. Enter the temporary code.",
+    mailRecoverSubject: "Temporary code - Account recovery",
+    mailAccountLabel: "Account",
+    mailRecoveryCodeLabel: "Temporary code",
+    mailValidForLabel: "Valid for {minutes} minutes.",
+    mailLinkLabel: "Link"
+  },
+  fr: {
+    langLabel: "Langue",
+    authKicker: "Carnet de Reflexion",
+    authTitle: "Compte",
+    authSubtitle: "Choisissez une option pour continuer.",
+    menuLogin: "Connexion",
+    menuRegister: "Creer un compte",
+    menuRecover: "Recuperer le compte",
+    loginNameLabel: "Nom",
+    loginNamePlaceholder: "Votre nom",
+    loginPasswordLabel: "Mot de passe",
+    loginPasswordPlaceholder: "Votre mot de passe",
+    loginSubmit: "Entrer",
+    registerNameLabel: "Nom",
+    registerNamePlaceholder: "Nom du compte",
+    registerEmailLabel: "Email de recuperation",
+    registerEmailPlaceholder: "nom@email.com",
+    registerPasswordLabel: "Mot de passe",
+    registerPasswordPlaceholder: "Minimum 6 caracteres",
+    registerConfirmLabel: "Confirmer le mot de passe",
+    registerConfirmPlaceholder: "Repetez le mot de passe",
+    registerSubmit: "Creer un compte",
+    recoverNameLabel: "Nom",
+    recoverNamePlaceholder: "Nom du compte",
+    recoverEmailLabel: "Email",
+    recoverEmailPlaceholder: "Email de recuperation",
+    recoverSubmit: "Envoyer le code provisoire",
+    recoverResetInfoDefault: "Entrez le code provisoire recu et definissez un nouveau mot de passe.",
+    recoverResetInfoTemplate: "Code provisoire envoye a {email}. Entrez le code et le nouveau mot de passe. Code temporaire affiche: {code}",
+    recoverCodeLabel: "Code provisoire",
+    recoverCodePlaceholder: "000000",
+    recoverNewPasswordLabel: "Nouveau mot de passe",
+    recoverNewPasswordPlaceholder: "Nouveau mot de passe",
+    recoverConfirmPasswordLabel: "Confirmer le nouveau mot de passe",
+    recoverConfirmPasswordPlaceholder: "Confirmer le nouveau mot de passe",
+    recoverResetSubmit: "Mettre a jour le mot de passe",
+    recoverResetBack: "Retour",
+    toggleShow: "Voir",
+    toggleHide: "Masquer",
+    toggleShowAria: "Afficher le mot de passe",
+    toggleHideAria: "Masquer le mot de passe",
+    msgEnterName: "Entrez le nom.",
+    msgEnterRecoveryEmail: "Entrez un email de recuperation valide.",
+    msgPasswordMin: "Le mot de passe doit contenir au moins 6 caracteres.",
+    msgPasswordsMismatch: "Les mots de passe ne correspondent pas.",
+    msgAccountExists: "Un compte avec ce nom existe deja.",
+    msgAccountCreated: "Compte cree avec succes. Vous pouvez vous connecter.",
+    msgFillNamePassword: "Remplissez le nom et le mot de passe.",
+    msgAccountNotFound: "Compte introuvable.",
+    msgIncorrectPassword: "Mot de passe incorrect.",
+    msgEnterAccountName: "Entrez le nom du compte.",
+    msgEnterValidEmail: "Entrez un email valide.",
+    msgNameEmailMismatch: "Le nom et l'email ne correspondent pas a un compte valide.",
+    msgRecoveryCodeSent: "Code provisoire envoye. Vous pouvez continuer avec le code affiche.",
+    msgEnter6Digits: "Entrez le code provisoire de 6 chiffres.",
+    msgNewPasswordMin: "Le nouveau mot de passe doit contenir au moins 6 caracteres.",
+    msgNewPasswordMismatch: "La confirmation du nouveau mot de passe ne correspond pas.",
+    msgRequestExpired: "Demande expiree. Relancez la recuperation.",
+    msgInvalidRecoveryCode: "Code provisoire invalide.",
+    msgPasswordUpdated: "Mot de passe mis a jour. Connectez-vous normalement.",
+    msgNoEmailClient: "Aucun client email disponible. Code temporaire: {code}",
+    msgDetectedRecoveryLink: "Lien de recuperation detecte. Entrez le code provisoire.",
+    mailRecoverSubject: "Code provisoire - Recuperation de compte",
+    mailAccountLabel: "Compte",
+    mailRecoveryCodeLabel: "Code provisoire",
+    mailValidForLabel: "Valide pendant {minutes} minutes.",
+    mailLinkLabel: "Lien"
+  },
+  de: {
+    langLabel: "Sprache",
+    authKicker: "Reflexionsheft",
+    authTitle: "Konto",
+    authSubtitle: "Wahle eine Option, um fortzufahren.",
+    menuLogin: "Anmelden",
+    menuRegister: "Konto erstellen",
+    menuRecover: "Konto wiederherstellen",
+    loginNameLabel: "Name",
+    loginNamePlaceholder: "Dein Name",
+    loginPasswordLabel: "Passwort",
+    loginPasswordPlaceholder: "Dein Passwort",
+    loginSubmit: "Einloggen",
+    registerNameLabel: "Name",
+    registerNamePlaceholder: "Kontoname",
+    registerEmailLabel: "Wiederherstellungs-E-Mail",
+    registerEmailPlaceholder: "name@email.com",
+    registerPasswordLabel: "Passwort",
+    registerPasswordPlaceholder: "Mindestens 6 Zeichen",
+    registerConfirmLabel: "Passwort bestaetigen",
+    registerConfirmPlaceholder: "Passwort wiederholen",
+    registerSubmit: "Konto erstellen",
+    recoverNameLabel: "Name",
+    recoverNamePlaceholder: "Kontoname",
+    recoverEmailLabel: "E-Mail",
+    recoverEmailPlaceholder: "Wiederherstellungs-E-Mail",
+    recoverSubmit: "Temporaren Code senden",
+    recoverResetInfoDefault: "Gib den erhaltenen temporaren Code ein und lege ein neues Passwort fest.",
+    recoverResetInfoTemplate: "Temporarer Code an {email} gesendet. Gib den Code und das neue Passwort ein. Angezeigter temporarer Code: {code}",
+    recoverCodeLabel: "Temporarer Code",
+    recoverCodePlaceholder: "000000",
+    recoverNewPasswordLabel: "Neues Passwort",
+    recoverNewPasswordPlaceholder: "Neues Passwort",
+    recoverConfirmPasswordLabel: "Neues Passwort bestaetigen",
+    recoverConfirmPasswordPlaceholder: "Neues Passwort bestaetigen",
+    recoverResetSubmit: "Passwort aktualisieren",
+    recoverResetBack: "Zuruck",
+    toggleShow: "Anzeigen",
+    toggleHide: "Verbergen",
+    toggleShowAria: "Passwort anzeigen",
+    toggleHideAria: "Passwort verbergen",
+    msgEnterName: "Bitte Namen eingeben.",
+    msgEnterRecoveryEmail: "Bitte eine gultige Wiederherstellungs-E-Mail eingeben.",
+    msgPasswordMin: "Das Passwort muss mindestens 6 Zeichen haben.",
+    msgPasswordsMismatch: "Die Passworter stimmen nicht uberein.",
+    msgAccountExists: "Ein Konto mit diesem Namen existiert bereits.",
+    msgAccountCreated: "Konto erfolgreich erstellt. Du kannst dich jetzt anmelden.",
+    msgFillNamePassword: "Name und Passwort ausfullen.",
+    msgAccountNotFound: "Konto nicht gefunden.",
+    msgIncorrectPassword: "Falsches Passwort.",
+    msgEnterAccountName: "Kontonamen eingeben.",
+    msgEnterValidEmail: "Gultige E-Mail eingeben.",
+    msgNameEmailMismatch: "Name und E-Mail stimmen nicht mit einem gultigen Konto uberein.",
+    msgRecoveryCodeSent: "Temporarer Code gesendet. Du kannst mit dem angezeigten Code fortfahren.",
+    msgEnter6Digits: "Bitte den 6-stelligen temporaren Code eingeben.",
+    msgNewPasswordMin: "Das neue Passwort muss mindestens 6 Zeichen haben.",
+    msgNewPasswordMismatch: "Die Bestatigung des neuen Passworts stimmt nicht uberein.",
+    msgRequestExpired: "Anfrage abgelaufen. Starte die Wiederherstellung erneut.",
+    msgInvalidRecoveryCode: "Ungultiger temporarer Code.",
+    msgPasswordUpdated: "Passwort aktualisiert. Bitte normal anmelden.",
+    msgNoEmailClient: "Kein E-Mail-Client verfugbar. Temporarer Code: {code}",
+    msgDetectedRecoveryLink: "Wiederherstellungslink erkannt. Bitte temporaren Code eingeben.",
+    mailRecoverSubject: "Temporarer Code - Kontowiederherstellung",
+    mailAccountLabel: "Konto",
+    mailRecoveryCodeLabel: "Temporarer Code",
+    mailValidForLabel: "Gultig fur {minutes} Minuten.",
+    mailLinkLabel: "Link"
+  },
+  es: {
+    langLabel: "Idioma",
+    authKicker: "Cuaderno de Reflexion",
+    authTitle: "Cuenta",
+    authSubtitle: "Elige una opcion para continuar.",
+    menuLogin: "Iniciar sesion",
+    menuRegister: "Crear cuenta",
+    menuRecover: "Recuperar cuenta",
+    loginNameLabel: "Nombre",
+    loginNamePlaceholder: "Tu nombre",
+    loginPasswordLabel: "Contrasena",
+    loginPasswordPlaceholder: "Tu contrasena",
+    loginSubmit: "Entrar",
+    registerNameLabel: "Nombre",
+    registerNamePlaceholder: "Nombre de la cuenta",
+    registerEmailLabel: "Email de recuperacion",
+    registerEmailPlaceholder: "nombre@email.com",
+    registerPasswordLabel: "Contrasena",
+    registerPasswordPlaceholder: "Minimo 6 caracteres",
+    registerConfirmLabel: "Confirmar contrasena",
+    registerConfirmPlaceholder: "Repite la contrasena",
+    registerSubmit: "Crear cuenta",
+    recoverNameLabel: "Nombre",
+    recoverNamePlaceholder: "Nombre de la cuenta",
+    recoverEmailLabel: "Email",
+    recoverEmailPlaceholder: "Email de recuperacion",
+    recoverSubmit: "Enviar codigo provisional",
+    recoverResetInfoDefault: "Introduce el codigo provisional recibido y define una nueva contrasena.",
+    recoverResetInfoTemplate: "Codigo provisional enviado a {email}. Introduce el codigo y la nueva contrasena. Codigo temporal visible: {code}",
+    recoverCodeLabel: "Codigo provisional",
+    recoverCodePlaceholder: "000000",
+    recoverNewPasswordLabel: "Nueva contrasena",
+    recoverNewPasswordPlaceholder: "Nueva contrasena",
+    recoverConfirmPasswordLabel: "Confirmar nueva contrasena",
+    recoverConfirmPasswordPlaceholder: "Confirmar nueva contrasena",
+    recoverResetSubmit: "Actualizar contrasena",
+    recoverResetBack: "Volver",
+    toggleShow: "Ver",
+    toggleHide: "Ocultar",
+    toggleShowAria: "Mostrar contrasena",
+    toggleHideAria: "Ocultar contrasena",
+    msgEnterName: "Introduce el nombre.",
+    msgEnterRecoveryEmail: "Introduce un email de recuperacion valido.",
+    msgPasswordMin: "La contrasena debe tener al menos 6 caracteres.",
+    msgPasswordsMismatch: "Las contrasenas no coinciden.",
+    msgAccountExists: "Ya existe una cuenta con ese nombre.",
+    msgAccountCreated: "Cuenta creada con exito. Ya puedes iniciar sesion.",
+    msgFillNamePassword: "Completa nombre y contrasena.",
+    msgAccountNotFound: "Cuenta no encontrada.",
+    msgIncorrectPassword: "Contrasena incorrecta.",
+    msgEnterAccountName: "Introduce el nombre de la cuenta.",
+    msgEnterValidEmail: "Introduce un email valido.",
+    msgNameEmailMismatch: "Nombre y email no coinciden con una cuenta valida.",
+    msgRecoveryCodeSent: "Codigo provisional enviado. Puedes continuar con el codigo mostrado.",
+    msgEnter6Digits: "Introduce el codigo provisional de 6 digitos.",
+    msgNewPasswordMin: "La nueva contrasena debe tener al menos 6 caracteres.",
+    msgNewPasswordMismatch: "La confirmacion de la nueva contrasena no coincide.",
+    msgRequestExpired: "Solicitud expirada. Inicia la recuperacion otra vez.",
+    msgInvalidRecoveryCode: "Codigo provisional invalido.",
+    msgPasswordUpdated: "Contrasena actualizada. Ahora inicia sesion normalmente.",
+    msgNoEmailClient: "No hay cliente de email disponible. Codigo temporal: {code}",
+    msgDetectedRecoveryLink: "Enlace de recuperacion detectado. Introduce el codigo provisional.",
+    mailRecoverSubject: "Codigo provisional - Recuperacion de cuenta",
+    mailAccountLabel: "Cuenta",
+    mailRecoveryCodeLabel: "Codigo provisional",
+    mailValidForLabel: "Valido por {minutes} minutos.",
+    mailLinkLabel: "Enlace"
+  }
+};
+
 const state = {
   accounts: readJSON(ACCOUNTS_KEY, []),
   entriesByUser: readJSON(ENTRIES_KEY, {}),
@@ -504,6 +848,7 @@ const state = {
   currentEntryId: "",
   currentDailyEntries: [],
   currentDailyEntryId: "",
+  authLang: "pt",
   currentLang: "pt",
   activeRecoverToken: ""
 };
@@ -511,6 +856,7 @@ const state = {
 const authOverlay = document.querySelector("#authOverlay");
 const app = document.querySelector("#app");
 const authStatus = document.querySelector("#authStatus");
+const authLanguage = document.querySelector("#authLanguage");
 
 const authMenuButtons = Array.from(document.querySelectorAll("[data-auth-menu]"));
 
@@ -525,7 +871,6 @@ const loginPassword = document.querySelector("#loginPassword");
 const registerForm = document.querySelector("#registerForm");
 const registerName = document.querySelector("#registerName");
 const registerEmail = document.querySelector("#registerEmail");
-const registerLanguage = document.querySelector("#registerLanguage");
 const registerPassword = document.querySelector("#registerPassword");
 const registerConfirm = document.querySelector("#registerConfirm");
 
@@ -589,9 +934,16 @@ const dailyHistoryList = document.querySelector("#dailyHistoryList");
 boot();
 
 function boot() {
+  const storedLang = resolveLanguage(readJSON(UI_LANG_KEY, "pt"));
+  state.authLang = storedLang;
+  state.currentLang = storedLang;
+  if (authLanguage) {
+    authLanguage.value = storedLang;
+  }
   cleanupPendingCodes();
   bindEvents();
   setupPasswordToggles();
+  applyLanguage();
   switchAuthMenu(state.accounts.length ? "login" : "register");
   hydrateTokensFromUrl();
 }
@@ -603,6 +955,10 @@ function bindEvents() {
     });
   });
 
+  authLanguage.addEventListener("change", () => {
+    setGlobalLanguage(authLanguage.value);
+  });
+
   loginForm.addEventListener("submit", onLoginSubmit);
   registerForm.addEventListener("submit", onRegisterSubmit);
 
@@ -612,6 +968,8 @@ function bindEvents() {
     state.activeRecoverToken = "";
     recoverResetForm.hidden = true;
     recoverForm.hidden = false;
+    recoverResetInfo.dataset.email = "";
+    recoverResetInfo.dataset.code = "";
     setAuthStatus("", "");
   });
 
@@ -727,8 +1085,8 @@ function setupPasswordToggles() {
 
       const toText = input.type === "password";
       input.type = toText ? "text" : "password";
-      button.textContent = toText ? "Ocultar" : "Ver";
-      button.setAttribute("aria-label", toText ? "Ocultar password" : "Mostrar password");
+      button.textContent = toText ? authText("toggleHide") : authText("toggleShow");
+      button.setAttribute("aria-label", toText ? authText("toggleHideAria") : authText("toggleShowAria"));
     });
   });
 }
@@ -814,33 +1172,32 @@ async function onRegisterSubmit(event) {
 
   const name = registerName.value.trim();
   const email = normalizeEmail(registerEmail.value);
-  const language = registerLanguage.value;
   const password = registerPassword.value.trim();
   const confirmPassword = registerConfirm.value.trim();
 
   if (!name) {
-    setAuthStatus("Introduza o nome.", "error");
+    setAuthStatus(authText("msgEnterName"), "error");
     return;
   }
 
   if (!isValidEmail(email)) {
-    setAuthStatus("Introduza um email de recuperacao valido.", "error");
+    setAuthStatus(authText("msgEnterRecoveryEmail"), "error");
     return;
   }
 
   if (password.length < 6) {
-    setAuthStatus("A password deve ter pelo menos 6 caracteres.", "error");
+    setAuthStatus(authText("msgPasswordMin"), "error");
     return;
   }
 
   if (password !== confirmPassword) {
-    setAuthStatus("As passwords nao coincidem.", "error");
+    setAuthStatus(authText("msgPasswordsMismatch"), "error");
     return;
   }
 
   const normalizedName = normalizeName(name);
   if (findAccountByName(normalizedName)) {
-    setAuthStatus("Ja existe uma conta com esse nome.", "error");
+    setAuthStatus(authText("msgAccountExists"), "error");
     return;
   }
 
@@ -849,7 +1206,7 @@ async function onRegisterSubmit(event) {
     name,
     nameKey: normalizedName,
     email,
-    language: i18n[language] ? language : "pt",
+    language: resolveLanguage(state.authLang),
     passwordHash: await hashPassword(password),
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString()
@@ -861,7 +1218,7 @@ async function onRegisterSubmit(event) {
   registerForm.reset();
   switchAuthMenu("login");
   loginName.value = account.name;
-  setAuthStatus("Conta criada com sucesso. Pode fazer login.", "ok");
+  setAuthStatus(authText("msgAccountCreated"), "ok");
 }
 
 function onLoginSubmit(event) {
@@ -871,19 +1228,19 @@ function onLoginSubmit(event) {
   const password = loginPassword.value.trim();
 
   if (!name || !password) {
-    setAuthStatus("Preencha nome e password.", "error");
+    setAuthStatus(authText("msgFillNamePassword"), "error");
     return;
   }
 
   const account = findAccountByName(normalizeName(name));
   if (!account) {
-    setAuthStatus("Conta nao encontrada.", "error");
+    setAuthStatus(authText("msgAccountNotFound"), "error");
     return;
   }
 
   hashPassword(password).then((passwordHash) => {
     if (passwordHash !== account.passwordHash) {
-      setAuthStatus("Password incorreta.", "error");
+      setAuthStatus(authText("msgIncorrectPassword"), "error");
       return;
     }
 
@@ -900,18 +1257,18 @@ function onRecoverSubmit(event) {
   const email = normalizeEmail(recoverEmail.value);
 
   if (!name) {
-    setAuthStatus("Introduza o nome da conta.", "error");
+    setAuthStatus(authText("msgEnterAccountName"), "error");
     return;
   }
 
   if (!isValidEmail(email)) {
-    setAuthStatus("Introduza um email valido.", "error");
+    setAuthStatus(authText("msgEnterValidEmail"), "error");
     return;
   }
 
   const account = findAccountByName(normalizeName(name));
   if (!account || normalizeEmail(account.email) !== email) {
-    setAuthStatus("Nome e email nao correspondem a uma conta valida.", "error");
+    setAuthStatus(authText("msgNameEmailMismatch"), "error");
     return;
   }
 
@@ -939,20 +1296,22 @@ function onRecoverSubmit(event) {
   recoverCode.value = "";
   recoverNewPassword.value = "";
   recoverConfirmPassword.value = "";
-  recoverResetInfo.textContent = `Codigo provisorio enviado para ${email}. Introduza o codigo e a nova password. Codigo temporario visivel: ${code}`;
-  setAuthStatus("Codigo provisorio enviado. Pode continuar com o codigo mostrado no formulario.", "ok");
+  recoverResetInfo.dataset.email = email;
+  recoverResetInfo.dataset.code = code;
+  recoverResetInfo.textContent = template(authText("recoverResetInfoTemplate"), { email, code });
+  setAuthStatus(authText("msgRecoveryCodeSent"), "ok");
   recoverCode.focus();
 
   setTimeout(() => {
     sendCodeByEmail({
       to: email,
-      subject: "Codigo provisorio - Recuperacao de conta",
+      subject: authText("mailRecoverSubject"),
       message: [
-        `Conta: ${account.name}`,
-        `Codigo provisorio: ${code}`,
-        `Valido por ${CODE_TTL_MINUTES} minutos.`,
+        `${authText("mailAccountLabel")}: ${account.name}`,
+        `${authText("mailRecoveryCodeLabel")}: ${code}`,
+        template(authText("mailValidForLabel"), { minutes: String(CODE_TTL_MINUTES) }),
         "",
-        `Link: ${buildAuthLink("recover", token, email)}`
+        `${authText("mailLinkLabel")}: ${buildAuthLink("recover", token, email)}`
       ].join("\r\n")
     }, code);
   }, 120);
@@ -967,34 +1326,34 @@ async function onRecoverResetSubmit(event) {
   const confirmPassword = recoverConfirmPassword.value.trim();
 
   if (!code || code.length !== 6) {
-    setAuthStatus("Introduza o codigo provisorio de 6 digitos.", "error");
+    setAuthStatus(authText("msgEnter6Digits"), "error");
     return;
   }
 
   if (newPassword.length < 6) {
-    setAuthStatus("A nova password deve ter pelo menos 6 caracteres.", "error");
+    setAuthStatus(authText("msgNewPasswordMin"), "error");
     return;
   }
 
   if (newPassword !== confirmPassword) {
-    setAuthStatus("A confirmacao da nova password nao coincide.", "error");
+    setAuthStatus(authText("msgNewPasswordMismatch"), "error");
     return;
   }
 
   const record = getPendingRecord(state.activeRecoverToken, "recover");
   if (!record) {
-    setAuthStatus("Pedido expirado. Inicie a recuperacao novamente.", "error");
+    setAuthStatus(authText("msgRequestExpired"), "error");
     return;
   }
 
   if (record.code !== code) {
-    setAuthStatus("Codigo provisorio invalido.", "error");
+    setAuthStatus(authText("msgInvalidRecoveryCode"), "error");
     return;
   }
 
   const index = state.accounts.findIndex((item) => item.id === record.accountId);
   if (index === -1) {
-    setAuthStatus("Conta nao encontrada.", "error");
+    setAuthStatus(authText("msgAccountNotFound"), "error");
     return;
   }
 
@@ -1012,10 +1371,12 @@ async function onRecoverResetSubmit(event) {
   recoverResetForm.reset();
   recoverResetForm.hidden = true;
   recoverForm.hidden = false;
+  recoverResetInfo.dataset.email = "";
+  recoverResetInfo.dataset.code = "";
 
   switchAuthMenu("login");
   loginName.value = state.accounts[index].name;
-  setAuthStatus("Password atualizada. Agora faca login normalmente.", "ok");
+  setAuthStatus(authText("msgPasswordUpdated"), "ok");
 }
 
 function sendCodeByEmail(payload, code) {
@@ -1028,14 +1389,25 @@ function sendCodeByEmail(payload, code) {
   }
 
   if (!navigator.onLine) {
-    setAuthStatus(`Sem cliente de email disponivel. Codigo temporario: ${code}`, "ok");
+    setAuthStatus(template(authText("msgNoEmailClient"), { code }), "ok");
   }
 }
 
 function startSession(account) {
+  const accountLang = resolveLanguage(account.language || state.authLang);
+  if (!account.language || !i18n[account.language]) {
+    account.language = accountLang;
+    account.updatedAt = new Date().toISOString();
+    persistAccounts();
+  }
   state.currentUser = account;
-  state.currentLang = i18n[account.language] ? account.language : "pt";
+  state.currentLang = accountLang;
+  state.authLang = accountLang;
   state.activeModule = "selector";
+  writeJSON(UI_LANG_KEY, state.authLang);
+  if (authLanguage) {
+    authLanguage.value = state.authLang;
+  }
 
   document.body.classList.remove("locked");
   authOverlay.hidden = true;
@@ -1073,7 +1445,7 @@ function closeSession() {
   state.currentEntryId = "";
   state.currentDailyEntries = [];
   state.currentDailyEntryId = "";
-  state.currentLang = "pt";
+  state.currentLang = state.authLang;
   state.activeModule = "selector";
 
   authOverlay.hidden = false;
@@ -1651,6 +2023,43 @@ function onDailyHistoryAction(event) {
 
 function applyLanguage() {
   const pack = currentPack();
+  const auth = currentAuthPack();
+
+  setText("authKicker", auth.authKicker);
+  setText("authTitle", auth.authTitle);
+  setText("authSubtitle", auth.authSubtitle);
+  setText("authLanguageLabel", auth.langLabel);
+  setText("menuLogin", auth.menuLogin);
+  setText("menuRegister", auth.menuRegister);
+  setText("menuRecover", auth.menuRecover);
+  setText("loginNameLabel", auth.loginNameLabel);
+  setText("loginPasswordLabel", auth.loginPasswordLabel);
+  setText("loginSubmit", auth.loginSubmit);
+  setText("registerNameLabel", auth.registerNameLabel);
+  setText("registerEmailLabel", auth.registerEmailLabel);
+  setText("registerPasswordLabel", auth.registerPasswordLabel);
+  setText("registerConfirmLabel", auth.registerConfirmLabel);
+  setText("registerSubmit", auth.registerSubmit);
+  setText("recoverNameLabel", auth.recoverNameLabel);
+  setText("recoverEmailLabel", auth.recoverEmailLabel);
+  setText("recoverSubmit", auth.recoverSubmit);
+  setText("recoverCodeLabel", auth.recoverCodeLabel);
+  setText("recoverNewPasswordLabel", auth.recoverNewPasswordLabel);
+  setText("recoverConfirmPasswordLabel", auth.recoverConfirmPasswordLabel);
+  setText("recoverResetSubmit", auth.recoverResetSubmit);
+  setText("recoverResetBack", auth.recoverResetBack);
+  if (recoverResetInfo) {
+    const email = recoverResetInfo.dataset.email || "";
+    const code = recoverResetInfo.dataset.code || "";
+    if (!recoverResetForm.hidden && email && code) {
+      recoverResetInfo.textContent = template(auth.recoverResetInfoTemplate, { email, code });
+    } else {
+      recoverResetInfo.textContent = auth.recoverResetInfoDefault;
+    }
+  }
+  if (authLanguage) {
+    authLanguage.value = state.authLang;
+  }
 
   setText("appKicker", pack.appKicker);
   setText("appTitle", pack.appTitle);
@@ -1706,6 +2115,48 @@ function applyLanguage() {
     notesInput.placeholder = pack.notesPlaceholder;
   }
 
+  if (loginName) {
+    loginName.placeholder = auth.loginNamePlaceholder;
+  }
+  if (loginPassword) {
+    loginPassword.placeholder = auth.loginPasswordPlaceholder;
+  }
+  if (registerName) {
+    registerName.placeholder = auth.registerNamePlaceholder;
+  }
+  if (registerEmail) {
+    registerEmail.placeholder = auth.registerEmailPlaceholder;
+  }
+  if (registerPassword) {
+    registerPassword.placeholder = auth.registerPasswordPlaceholder;
+  }
+  if (registerConfirm) {
+    registerConfirm.placeholder = auth.registerConfirmPlaceholder;
+  }
+  if (recoverName) {
+    recoverName.placeholder = auth.recoverNamePlaceholder;
+  }
+  if (recoverEmail) {
+    recoverEmail.placeholder = auth.recoverEmailPlaceholder;
+  }
+  if (recoverCode) {
+    recoverCode.placeholder = auth.recoverCodePlaceholder;
+  }
+  if (recoverNewPassword) {
+    recoverNewPassword.placeholder = auth.recoverNewPasswordPlaceholder;
+  }
+  if (recoverConfirmPassword) {
+    recoverConfirmPassword.placeholder = auth.recoverConfirmPasswordPlaceholder;
+  }
+
+  document.querySelectorAll("[data-toggle-pass]").forEach((button) => {
+    const inputId = button.getAttribute("data-toggle-pass");
+    const input = document.getElementById(inputId);
+    const isHidden = !input || input.type === "password";
+    button.textContent = isHidden ? auth.toggleShow : auth.toggleHide;
+    button.setAttribute("aria-label", isHidden ? auth.toggleShowAria : auth.toggleHideAria);
+  });
+
   const dailyEventInput = document.querySelector("#dailyEvent");
   if (dailyEventInput) {
     dailyEventInput.placeholder = pickText("dailyQ1Placeholder", "Escreve livremente...");
@@ -1751,6 +2202,35 @@ function currentPack() {
   return i18n[state.currentLang] || i18n.pt;
 }
 
+function currentAuthPack() {
+  return authI18n[state.currentLang] || authI18n[state.authLang] || authI18n.pt;
+}
+
+function authText(key) {
+  const pack = currentAuthPack();
+  return pack[key] || authI18n.pt[key] || key;
+}
+
+function resolveLanguage(value) {
+  const code = String(value || "").trim().toLowerCase();
+  return i18n[code] ? code : "pt";
+}
+
+function setGlobalLanguage(lang) {
+  const next = resolveLanguage(lang);
+  state.authLang = next;
+  if (!state.currentUser) {
+    state.currentLang = next;
+  }
+  document.documentElement.lang = next;
+  writeJSON(UI_LANG_KEY, next);
+  if (authLanguage) {
+    authLanguage.value = next;
+  }
+  setAuthStatus("", "");
+  applyLanguage();
+}
+
 function pickText(key, fallback = "") {
   const pack = currentPack();
   if (pack && typeof pack[key] === "string" && pack[key]) {
@@ -1782,7 +2262,7 @@ function hydrateTokensFromUrl() {
     switchAuthMenu("recover");
     recoverForm.hidden = true;
     recoverResetForm.hidden = false;
-    setAuthStatus("Link de recuperacao detetado. Introduza o codigo provisorio.", "ok");
+    setAuthStatus(authText("msgDetectedRecoveryLink"), "ok");
   }
 }
 

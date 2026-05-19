@@ -17,6 +17,18 @@
       <p class="auth-kicker" id="authKicker">Caderno de Reflexao</p>
       <h1 class="auth-title" id="authTitle">Conta</h1>
       <p class="auth-subtitle" id="authSubtitle">Escolha uma opcao para continuar.</p>
+      <div class="auth-language">
+        <label class="field compact" for="authLanguage">
+          <span id="authLanguageLabel">Idioma</span>
+          <select id="authLanguage">
+            <option value="pt">Português</option>
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="es">Español</option>
+          </select>
+        </label>
+      </div>
 
       <nav class="auth-menu" aria-label="Submenus de autenticacao">
         <button type="button" class="auth-menu-btn is-active" data-auth-menu="login" id="menuLogin">Login</button>
@@ -53,17 +65,6 @@
           <label class="field">
             <span id="registerEmailLabel">Email de recuperacao</span>
             <input id="registerEmail" type="email" autocomplete="email" placeholder="nome@email.com" required>
-          </label>
-
-          <label class="field">
-            <span id="registerLanguageLabel">Lingua da conta</span>
-            <select id="registerLanguage">
-              <option value="pt">Portugues</option>
-              <option value="en">English</option>
-              <option value="es">Espanol</option>
-              <option value="fr">Francais</option>
-              <option value="de">Deutsch</option>
-            </select>
           </label>
 
           <label class="field">
