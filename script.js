@@ -299,6 +299,39 @@ const i18n = {
     sourceAA: "Alcoholicos Anonimos (AA)",
     sourceAll: "NA + AA",
     tipMeta: "Fuente: {source}",
+    modeSelectorTitle: "Como quieres reflexionar hoy?",
+    modeSelectorSubtitle: "Elige el ritmo que tenga mas sentido para ti en este momento.",
+    modeDailyTitle: "Reflexion diaria",
+    modeDailyDesc: "Rapida, simple y humana para el dia de hoy.",
+    modeWeeklyTitle: "Reflexion semanal",
+    modeWeeklyDesc: "Mas profunda para ordenar tu semana con calma.",
+    modeButton: "Elegir modo",
+    dailyEntryCountLabel: "registros diarios",
+    dailyEntrySelectLabel: "Reflexion diaria guardada",
+    dailyHistoryTitle: "Historial diario",
+    newDailyBtn: "Nuevo dia",
+    dailyTitle: "Reflexion diaria",
+    dailySubtitle: "Un momento breve, con presencia y honestidad.",
+    dailyDateLabel: "Fecha",
+    dailyQ1Label: "Cual fue el acontecimiento mas importante de tu dia?",
+    dailyQ1Hint: "Sentimiento / acontecimiento",
+    dailyQ1Placeholder: "Escribe libremente...",
+    dailyQ2Label: "Por que fue importante?",
+    dailyQ2Placeholder: "Que te toco hoy?",
+    dailyQ3Label: "Dos cosas por las que me siento agradecido.",
+    dailyQ3Placeholder: "Puedes escribir en frases cortas.",
+    dailySaveBtn: "Guardar reflexion diaria",
+    dailyStatusSaved: "Reflexion diaria guardada con exito.",
+    dailyStatusAutoSaved: "Reflexion diaria guardada automaticamente.",
+    dailyStatusNew: "Nueva reflexion diaria creada.",
+    dailyStatusLoaded: "Reflexion diaria cargada.",
+    dailyStatusDeleted: "Reflexion diaria eliminada.",
+    dailyHistoryEmpty: "No hay reflexiones diarias para este filtro.",
+    dailyHistoryCountSingular: "1 registro diario",
+    dailyHistoryCountPlural: "{count} registros diarios",
+    dailyOption: "{date} ({updated})",
+    dailyHistoryDate: "Fecha: {date}",
+    dailyHistoryUpdated: "Ultima edicion: {updated}",
     q: [
       "1. Si tuviera que resumir esta semana en una frase honesta, cual seria?",
       "2. Que emociones estuvieron mas presentes? Evite sentir algo?",
@@ -381,6 +414,39 @@ const i18n = {
     sourceAA: "Alcooliques Anonymes (AA)",
     sourceAll: "NA + AA",
     tipMeta: "Source: {source}",
+    modeSelectorTitle: "Comment veux-tu reflechir aujourd'hui?",
+    modeSelectorSubtitle: "Choisis le rythme qui te convient le mieux en ce moment.",
+    modeDailyTitle: "Reflexion quotidienne",
+    modeDailyDesc: "Rapide, simple et humaine pour aujourd'hui.",
+    modeWeeklyTitle: "Reflexion hebdomadaire",
+    modeWeeklyDesc: "Plus profonde pour organiser ta semaine avec calme.",
+    modeButton: "Choisir le mode",
+    dailyEntryCountLabel: "entrees quotidiennes",
+    dailyEntrySelectLabel: "Reflexion quotidienne enregistree",
+    dailyHistoryTitle: "Historique quotidien",
+    newDailyBtn: "Nouveau jour",
+    dailyTitle: "Reflexion quotidienne",
+    dailySubtitle: "Un court moment, avec presence et honnetete.",
+    dailyDateLabel: "Date",
+    dailyQ1Label: "Quel a ete l'evenement le plus important de ta journee?",
+    dailyQ1Hint: "Sentiment / evenement",
+    dailyQ1Placeholder: "Ecris librement...",
+    dailyQ2Label: "Pourquoi etait-ce important?",
+    dailyQ2Placeholder: "Qu'est-ce qui t'a touche aujourd'hui?",
+    dailyQ3Label: "Deux choses pour lesquelles je me sens reconnaissant.",
+    dailyQ3Placeholder: "Tu peux ecrire en phrases courtes.",
+    dailySaveBtn: "Enregistrer la reflexion quotidienne",
+    dailyStatusSaved: "Reflexion quotidienne enregistree avec succes.",
+    dailyStatusAutoSaved: "Reflexion quotidienne enregistree automatiquement.",
+    dailyStatusNew: "Nouvelle reflexion quotidienne creee.",
+    dailyStatusLoaded: "Reflexion quotidienne chargee.",
+    dailyStatusDeleted: "Reflexion quotidienne supprimee.",
+    dailyHistoryEmpty: "Aucune reflexion quotidienne pour ce filtre.",
+    dailyHistoryCountSingular: "1 entree quotidienne",
+    dailyHistoryCountPlural: "{count} entrees quotidiennes",
+    dailyOption: "{date} ({updated})",
+    dailyHistoryDate: "Date: {date}",
+    dailyHistoryUpdated: "Derniere modification: {updated}",
     q: [
       "1. Si je devais resumer cette semaine en une phrase honnete, laquelle?",
       "2. Quelles emotions etaient les plus presentes?",
@@ -463,6 +529,39 @@ const i18n = {
     sourceAA: "Alcoholics Anonymous (AA)",
     sourceAll: "NA + AA",
     tipMeta: "Quelle: {source}",
+    modeSelectorTitle: "Wie mochtest du heute reflektieren?",
+    modeSelectorSubtitle: "Wahle das Tempo, das jetzt am besten fur dich passt.",
+    modeDailyTitle: "Tagliche Reflexion",
+    modeDailyDesc: "Schnell, einfach und menschlich fur den heutigen Tag.",
+    modeWeeklyTitle: "Wochentliche Reflexion",
+    modeWeeklyDesc: "Tiefergehend, um deine Woche in Ruhe zu ordnen.",
+    modeButton: "Modus wahlen",
+    dailyEntryCountLabel: "tagliche Eintrage",
+    dailyEntrySelectLabel: "Gespeicherte tagliche Reflexion",
+    dailyHistoryTitle: "Taglicher Verlauf",
+    newDailyBtn: "Neuer Tag",
+    dailyTitle: "Tagliche Reflexion",
+    dailySubtitle: "Ein kurzer Moment mit Prasenz und Ehrlichkeit.",
+    dailyDateLabel: "Datum",
+    dailyQ1Label: "Was war das wichtigste Ereignis deines Tages?",
+    dailyQ1Hint: "Gefuhl / Ereignis",
+    dailyQ1Placeholder: "Schreibe frei...",
+    dailyQ2Label: "Warum war es wichtig?",
+    dailyQ2Placeholder: "Was hat dich heute beruhrt?",
+    dailyQ3Label: "Zwei Dinge, fur die ich dankbar bin.",
+    dailyQ3Placeholder: "Du kannst in kurzen Satzen schreiben.",
+    dailySaveBtn: "Tagliche Reflexion speichern",
+    dailyStatusSaved: "Tagliche Reflexion erfolgreich gespeichert.",
+    dailyStatusAutoSaved: "Tagliche Reflexion automatisch gespeichert.",
+    dailyStatusNew: "Neue tagliche Reflexion erstellt.",
+    dailyStatusLoaded: "Tagliche Reflexion geladen.",
+    dailyStatusDeleted: "Tagliche Reflexion geloscht.",
+    dailyHistoryEmpty: "Keine taglichen Reflexionen fur diesen Filter.",
+    dailyHistoryCountSingular: "1 taglicher Eintrag",
+    dailyHistoryCountPlural: "{count} tagliche Eintrage",
+    dailyOption: "{date} ({updated})",
+    dailyHistoryDate: "Datum: {date}",
+    dailyHistoryUpdated: "Letzte Anderung: {updated}",
     q: [
       "1. Wenn ich diese Woche in einem ehrlichen Satz zusammenfassen musste, wie ware er?",
       "2. Welche Gefuhle waren am starksten prasent?",
@@ -1028,13 +1127,13 @@ function bindEvents() {
   dailyEntrySelect.addEventListener("change", () => {
     saveCurrentDailyEntry(false);
     loadDailyEntry(dailyEntrySelect.value);
-    setDailyStatusText(pickText("dailyStatusLoaded", currentPack().statusLoaded), "ok");
+    setDailyStatusText(pickText("dailyStatusLoaded"), "ok");
   });
 
   newDailyBtn.addEventListener("click", () => {
     saveCurrentDailyEntry(false);
     createNewDailyEntry();
-    setDailyStatusText(pickText("dailyStatusNew", "Nova reflexao diaria criada."), "ok");
+    setDailyStatusText(pickText("dailyStatusNew"), "ok");
   });
 
   dailyForm.addEventListener("submit", (event) => {
@@ -1044,7 +1143,7 @@ function bindEvents() {
 
   dailyForm.addEventListener("input", () => {
     saveCurrentDailyEntry(false);
-    setDailyStatusText(pickText("dailyStatusAutoSaved", "Reflexao diaria guardada automaticamente."), "ok", 1300);
+    setDailyStatusText(pickText("dailyStatusAutoSaved"), "ok", 1300);
     renderDailyHistory();
   });
 
@@ -1394,15 +1493,10 @@ function sendCodeByEmail(payload, code) {
 }
 
 function startSession(account) {
-  const accountLang = resolveLanguage(account.language || state.authLang);
-  if (!account.language || !i18n[account.language]) {
-    account.language = accountLang;
-    account.updatedAt = new Date().toISOString();
-    persistAccounts();
-  }
+  const preferredLang = resolveLanguage(state.authLang || account.language || "pt");
   state.currentUser = account;
-  state.currentLang = accountLang;
-  state.authLang = accountLang;
+  state.currentLang = preferredLang;
+  state.authLang = preferredLang;
   state.activeModule = "selector";
   writeJSON(UI_LANG_KEY, state.authLang);
   if (authLanguage) {
@@ -1506,7 +1600,7 @@ function persistDailyEntriesForCurrentUser() {
 function updateEntryCounter() {
   if (state.activeModule === "daily") {
     entryCount.textContent = String(state.currentDailyEntries.length);
-    setText("entryCountLabel", pickText("dailyEntryCountLabel", "registos diarios"));
+    setText("entryCountLabel", pickText("dailyEntryCountLabel"));
     return;
   }
 
@@ -1640,7 +1734,7 @@ function renderDailyOptions() {
   state.currentDailyEntries.forEach((entry) => {
     const option = document.createElement("option");
     option.value = entry.id;
-    option.textContent = template(pickText("dailyOption", "{date} ({updated})"), {
+    option.textContent = template(pickText("dailyOption"), {
       date: entry.dailyDate || toDateOnly(entry.createdAt) || "?",
       updated: formatDateTime(entry.updatedAt || entry.createdAt)
     });
@@ -1698,7 +1792,7 @@ function saveCurrentDailyEntry(showSaved) {
   dailyEntrySelect.value = state.currentDailyEntryId;
 
   if (showSaved) {
-    setDailyStatusText(pickText("dailyStatusSaved", "Reflexao diaria guardada com sucesso."), "ok");
+    setDailyStatusText(pickText("dailyStatusSaved"), "ok");
   }
 }
 
@@ -1706,7 +1800,7 @@ function exportCurrentEntries() {
   const blob = new Blob([JSON.stringify(state.currentEntries, null, 2)], { type: "application/json" });
   const link = document.createElement("a");
   link.href = URL.createObjectURL(blob);
-  link.download = "caderno-reflexao-backup.json";
+  link.download = pickText("exportFileName");
   link.click();
   URL.revokeObjectURL(link.href);
 }
@@ -1897,18 +1991,18 @@ function renderDailyHistory() {
   const filtered = filterDailyHistoryEntries(entries);
 
   dailyHistoryStats.textContent = filtered.length === 1
-    ? pickText("dailyHistoryCountSingular", "1 registo diario")
-    : template(pickText("dailyHistoryCountPlural", "{count} registos diarios"), { count: String(filtered.length) });
+    ? pickText("dailyHistoryCountSingular")
+    : template(pickText("dailyHistoryCountPlural"), { count: String(filtered.length) });
 
   if (!filtered.length) {
-    dailyHistoryList.innerHTML = `<div class="history-empty">${escapeHtml(pickText("dailyHistoryEmpty", "Nao existem reflexoes diarias para este filtro."))}</div>`;
+    dailyHistoryList.innerHTML = `<div class="history-empty">${escapeHtml(pickText("dailyHistoryEmpty"))}</div>`;
     return;
   }
 
   dailyHistoryList.innerHTML = filtered.map((entry) => {
     const dateText = dailyDateKey(entry) || "?";
-    const dateLine = template(pickText("dailyHistoryDate", "Data: {date}"), { date: escapeHtml(dateText) });
-    const updatedLine = template(pickText("dailyHistoryUpdated", "Ultima edicao: {updated}"), {
+    const dateLine = template(pickText("dailyHistoryDate"), { date: escapeHtml(dateText) });
+    const updatedLine = template(pickText("dailyHistoryUpdated"), {
       updated: escapeHtml(formatDateTime(entry.updatedAt || entry.createdAt))
     });
 
@@ -1989,7 +2083,7 @@ function onDailyHistoryAction(event) {
     const id = openButton.getAttribute("data-daily-history-open");
     saveCurrentDailyEntry(false);
     loadDailyEntry(id);
-    setDailyStatusText(pickText("dailyStatusLoaded", "Reflexao diaria carregada."), "ok");
+    setDailyStatusText(pickText("dailyStatusLoaded"), "ok");
     return;
   }
 
@@ -2018,7 +2112,7 @@ function onDailyHistoryAction(event) {
     renderDailyHistory();
   }
 
-  setDailyStatusText(pickText("dailyStatusDeleted", "Reflexao diaria eliminada."), "ok");
+  setDailyStatusText(pickText("dailyStatusDeleted"), "ok");
 }
 
 function applyLanguage() {
@@ -2065,19 +2159,20 @@ function applyLanguage() {
   setText("appTitle", pack.appTitle);
   setText("appSubtitle", pack.appSubtitle);
   setText("entryCountLabel", pack.entryCountLabel);
-  setText("modeSelectorTitle", pickText("modeSelectorTitle", "Como queres refletir hoje?"));
-  setText("modeSelectorSubtitle", pickText("modeSelectorSubtitle", "Escolhe o ritmo que fizer mais sentido para ti neste momento."));
-  setText("modeDailyTitle", pickText("modeDailyTitle", "Reflexao diaria"));
-  setText("modeDailyDesc", pickText("modeDailyDesc", "Rapida, simples e humana para o dia de hoje."));
-  setText("modeWeeklyTitle", pickText("modeWeeklyTitle", "Reflexao semanal"));
-  setText("modeWeeklyDesc", pickText("modeWeeklyDesc", "Mais profunda para organizar a tua semana com calma."));
+  document.title = pack.appTitle;
+  setText("modeSelectorTitle", pickText("modeSelectorTitle"));
+  setText("modeSelectorSubtitle", pickText("modeSelectorSubtitle"));
+  setText("modeDailyTitle", pickText("modeDailyTitle"));
+  setText("modeDailyDesc", pickText("modeDailyDesc"));
+  setText("modeWeeklyTitle", pickText("modeWeeklyTitle"));
+  setText("modeWeeklyDesc", pickText("modeWeeklyDesc"));
   setText("weekSelectLabel", pack.weekSelectLabel);
   setText("newWeekBtn", pack.newWeekBtn);
   setText("exportBtn", pack.exportBtn);
   setText("logoutBtn", pack.logoutBtn);
   setText("dailyLogoutBtn", pack.logoutBtn);
-  setText("weeklyModeBtn", pickText("modeButton", "Escolher modo"));
-  setText("dailyModeBtn", pickText("modeButton", "Escolher modo"));
+  setText("weeklyModeBtn", pickText("modeButton"));
+  setText("dailyModeBtn", pickText("modeButton"));
   setText("tipsTitle", pack.tipsTitle);
   setText("tipSourceLabel", pack.tipSourceLabel);
   setText("newTipBtn", pack.newTipBtn);
@@ -2094,17 +2189,17 @@ function applyLanguage() {
   setText("notesLabel", pack.notesLabel);
   setText("reviewTitle", pack.reviewTitle);
   setText("saveBtn", pack.saveBtn);
-  setText("dailyEntrySelectLabel", pickText("dailyEntrySelectLabel", "Reflexao diaria guardada"));
-  setText("dailyHistoryTitle", pickText("dailyHistoryTitle", "Historico diario"));
-  setText("newDailyBtn", pickText("newDailyBtn", "Novo dia"));
-  setText("dailyTitle", pickText("dailyTitle", "Reflexao diaria"));
-  setText("dailySubtitle", pickText("dailySubtitle", "Um momento curto, com presenca e honestidade."));
-  setText("dailyDateLabel", pickText("dailyDateLabel", "Data"));
-  setText("dailyQ1Label", pickText("dailyQ1Label", "Qual foi o acontecimento mais importante no teu dia?"));
-  setText("dailyQ1Hint", pickText("dailyQ1Hint", "Sentimento / acontecimento"));
-  setText("dailyQ2Label", pickText("dailyQ2Label", "Porque e que foi importante?"));
-  setText("dailyQ3Label", pickText("dailyQ3Label", "Duas coisas pelas quais me sinto grato."));
-  setText("dailySaveBtn", pickText("dailySaveBtn", "Guardar reflexao diaria"));
+  setText("dailyEntrySelectLabel", pickText("dailyEntrySelectLabel"));
+  setText("dailyHistoryTitle", pickText("dailyHistoryTitle"));
+  setText("newDailyBtn", pickText("newDailyBtn"));
+  setText("dailyTitle", pickText("dailyTitle"));
+  setText("dailySubtitle", pickText("dailySubtitle"));
+  setText("dailyDateLabel", pickText("dailyDateLabel"));
+  setText("dailyQ1Label", pickText("dailyQ1Label"));
+  setText("dailyQ1Hint", pickText("dailyQ1Hint"));
+  setText("dailyQ2Label", pickText("dailyQ2Label"));
+  setText("dailyQ3Label", pickText("dailyQ3Label"));
+  setText("dailySaveBtn", pickText("dailySaveBtn"));
   setText("dailyFilterModeLabel", pack.filterModeLabel);
   setText("dailyFilterDateLabel", pack.filterDateLabel);
   setText("dailyFilterMonthLabel", pack.filterMonthLabel);
@@ -2113,6 +2208,10 @@ function applyLanguage() {
   const notesInput = document.querySelector("#notes");
   if (notesInput) {
     notesInput.placeholder = pack.notesPlaceholder;
+  }
+  const weekNumberInput = document.querySelector("#weekNumber");
+  if (weekNumberInput) {
+    weekNumberInput.placeholder = pickText("weekNumberPlaceholder");
   }
 
   if (loginName) {
@@ -2159,17 +2258,17 @@ function applyLanguage() {
 
   const dailyEventInput = document.querySelector("#dailyEvent");
   if (dailyEventInput) {
-    dailyEventInput.placeholder = pickText("dailyQ1Placeholder", "Escreve livremente...");
+    dailyEventInput.placeholder = pickText("dailyQ1Placeholder");
   }
 
   const dailyWhyInput = document.querySelector("#dailyWhy");
   if (dailyWhyInput) {
-    dailyWhyInput.placeholder = pickText("dailyQ2Placeholder", "O que tocou em ti hoje?");
+    dailyWhyInput.placeholder = pickText("dailyQ2Placeholder");
   }
 
   const dailyGratitudeInput = document.querySelector("#dailyGratitude");
   if (dailyGratitudeInput) {
-    dailyGratitudeInput.placeholder = pickText("dailyQ3Placeholder", "Podes escrever em frases curtas.");
+    dailyGratitudeInput.placeholder = pickText("dailyQ3Placeholder");
   }
 
   pack.q.forEach((question, index) => {
@@ -2219,9 +2318,7 @@ function resolveLanguage(value) {
 function setGlobalLanguage(lang) {
   const next = resolveLanguage(lang);
   state.authLang = next;
-  if (!state.currentUser) {
-    state.currentLang = next;
-  }
+  state.currentLang = next;
   document.documentElement.lang = next;
   writeJSON(UI_LANG_KEY, next);
   if (authLanguage) {
@@ -2229,9 +2326,12 @@ function setGlobalLanguage(lang) {
   }
   setAuthStatus("", "");
   applyLanguage();
+  renderRandomTip();
+  renderHistory();
+  renderDailyHistory();
 }
 
-function pickText(key, fallback = "") {
+function pickText(key) {
   const pack = currentPack();
   if (pack && typeof pack[key] === "string" && pack[key]) {
     return pack[key];
@@ -2239,7 +2339,7 @@ function pickText(key, fallback = "") {
   if (i18n.pt && typeof i18n.pt[key] === "string" && i18n.pt[key]) {
     return i18n.pt[key];
   }
-  return fallback;
+  return key;
 }
 
 function addOption(select, value, label) {
